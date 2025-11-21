@@ -1,0 +1,66 @@
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f7f9fc;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 800px;
+  margin: 36px auto;
+  padding: 12px;
+}
+
+header h1 a { text-decoration:none; color: inherit; }
+
+.quiz-list { display: grid; gap: 12px; }
+
+.quiz-card {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(20,30,50,0.06);
+}
+
+.meta { color: #666; font-size: 0.95rem; margin-bottom: 8px; }
+
+.question { font-weight: 600; margin-bottom: 12px; }
+
+.answers { display: grid; gap: 8px; margin-bottom: 12px; }
+
+.answer-option { display: block; padding: 8px; border-radius: 8px; border: 1px solid #eee; cursor: pointer; }
+.answer-option input { margin-right: 8px; }
+
+.controls { display:flex; gap: 8px; margin-top: 12px; }
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #0b63ff;
+  color: white;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: #0b63ff;
+  border: 1px solid #0b63ff;
+}
+
+footer { text-align: center; padding: 12px; color:#777; font-size:0.9rem; margin-top: 18px; }
+
+.progress {
+    width: 100%;
+    height: 10px;
+    background: #ddd;
+    border-radius: 5px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #4CAF50;
+    border-radius: 5px;
+}

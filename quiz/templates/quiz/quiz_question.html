@@ -1,0 +1,37 @@
+{% extends "quiz/base.html" %} {% block title %}{{ quiz.title }} — Question {{
+progress }}{% endblock %} {% block content %}
+
+<div class="quiz-card">
+  <h2>{{ quiz.title }}</h2>
+
+  <br />
+
+  <div class="progress">
+    <div class="progress-bar" style="width: {{ percent_progress_css }};"></div>
+  </div>
+
+  <p class="meta">Question {{ progress }} of {{ total }}</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <p class="question">{{ question.question_text }}</p>
+    <div class="answers">
+      {% for ans in answers %}
+      <label class="answer-option">
+        <input type="radio" name="answer" value="{{ ans.id }}" required />
+        {{ ans.answer_text }}
+      </label>
+      {% endfor %}
+    </div>
+
+    <br />
+
+    <div class="controls">
+      <button class="btn" type="submit">Next</button>
+      <a class="btn ghost" href="{% url 'quiz:retry_quiz' quiz.id %}">Retry</a>
+    </div>
+  </form>
+
+  <br />
+</div>
+{% endblock %}

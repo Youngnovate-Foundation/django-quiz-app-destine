@@ -1,0 +1,17 @@
+{% extends "quiz/base.html" %}
+
+{% block title %}Result — {{ quiz.title }}{% endblock %}
+
+{% block content %}
+<div class="quiz-card">
+  <h2>Result for "{{ quiz.title }}"</h2>
+  <p><strong>Score:</strong> {{ score }} / {{ total }}</p>
+  <p><strong>Percentage:</strong> {{ percentage }}%</p>
+  <p class="message">{{ message }}</p>
+
+  <div class="controls">
+    <a class="btn" href="{% url 'quiz:start_quiz' quiz.id %}">Retry</a>
+    <a class="btn ghost" href="{% url 'quiz:quiz_list' %}">Back to Quizzes</a>
+  </div>
+</div>
+{% endblock %}
